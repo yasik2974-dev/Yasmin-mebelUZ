@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasmina Mebel - Элитная мебель для вашего дома</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #2c2416;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(170, 119, 31, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.377);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: #2c2416;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            
+                        url('data:image/svg+xml,<svg xmlns="./" viewBox="0 0 1200 800"><rect fill="%23a58554" width="1200" height="800"/><path fill="%238b6f47" d="M0 400 Q300 350 600 400 T1200 400 V800 H0 Z"/></svg>');
+           background-image: url(./l-intro-1709744638.jpg);
+                        background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #eda327 0%, #c88a1f 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(237, 163, 35, 0.4);
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(237, 163, 35, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8dcc8 100%);
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+          width: 100px;
+          display: flex ;
+          height: 70px;
+            margin-bottom: 20px;
+            margin-left: 110px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #eda327;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Collection Section */
+        .collection {
+            padding: 100px 50px;
+            background: white;
+        }
+
+        .collection h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .collection-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #a58554;
+            margin-bottom: 60px;
+            font-style: italic;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .collection-card {
+            position: relative;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+            transition: all 0.3s;
+        }
+
+        .collection-card:hover::before {
+            background: linear-gradient(to bottom, rgba(237,163,35,0.3), rgba(237,163,35,0.7));
+        }
+
+        .collection-content {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+            z-index: 1;
+        }
+
+        .collection-content h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .collection-content p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8dcc8 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            color: #2c2416;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .section-header p {
+            color: #a58554;
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .feedback-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feedback-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 120px;
+            color: rgba(237, 163, 35, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #eda327 0%, #c88a1f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 15px;
+            box-shadow: 0 4px 10px rgba(237, 163, 35, 0.3);
+        }
+
+        .user-info h3 {
+            color: #2c2416;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .user-info .date {
+            color: #a58554;
+            font-size: 14px;
+        }
+
+        .stars {
+            margin-bottom: 20px;
+            color: #eda327;
+            font-size: 20px;
+        }
+
+        .comment-text {
+            color: #4a4a4a;
+            line-height: 1.8;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 15px;
+            background: rgba(237, 163, 35, 0.1);
+            color: #a58554;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .add-feedback-btn {
+            display: block;
+            margin: 40px auto;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #eda327 0%, #c88a1f 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(237, 163, 35, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .add-feedback-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(237, 163, 35, 0.5);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-container h3 {
+            color: #2c2416;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2c2416;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e8dcc8;
+            border-radius: 8px;
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #eda327;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 10px;
+            font-size: 30px;
+        }
+
+        .rating-input span {
+            cursor: pointer;
+            color: #e8dcc8;
+            transition: color 0.2s ease;
+        }
+
+        .rating-input span:hover,
+        .rating-input span.active {
+            color: #eda327;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .form-actions button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #eda327 0%, #c88a1f 100%);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 4px 15px rgba(237, 163, 35, 0.4);
+        }
+
+        .cancel-btn {
+            background: #f5f0e8;
+            color: #2c2416;
+        }
+
+        .cancel-btn:hover {
+            background: #e8dcc8;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 50px;
+            background: white;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #2c2416;
+        }
+
+        .contact-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #a58554;
+            margin-bottom: 60px;
+            font-style: italic;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .social-card {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8dcc8 100%);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .social-icon {
+           width: 60px;
+           height: 60px;
+           display: flex;
+           margin-left: 80px;
+            margin-bottom: 20px;
+        }
+
+        .social-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #2c2416;
+        }
+
+        .social-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .social-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #eda327 0%, #c88a1f 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(237, 163, 35, 0.3);
+        }
+
+        .social-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(237, 163, 35, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c2416;
+            color: white;
+            padding: 60px 50px 30px;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .footer-social {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: #eda327;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .features, .collection, .feedback-section, .contact-section {
+                padding: 60px 20px;
+            }
+
+            .features h2, .collection h2, .section-header h2, .contact-section h2 {
+                font-size: 36px;
+            }
+
+            .collection-grid, .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">YASMIN</div>
+        <div class="nav-links">
+            <a href="#home">Главная</a>
+            <a href="#features">Преимущества</a>
+            <a href="#collection">Коллекции</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>YASMIN MEBEL</h1>
+            <p>Элитная мебель, созданная с любовью к деталям</p>
+            <a href="#collection" class="cta-button">Смотреть коллекции</a>
+        </div>
+    </section>
+    
+    <section id="features" class="features">
+        <h2>Наши преимущества</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="./free-icon-like-17847550.png" alt="">
+                </div>
+                <h3>Качество</h3>
+                <p>Используем только премиальные материалы и проверенные технологии производства</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="./free-icon-free-delivery-16779054.png" alt="">
+                </div>
+                <h3>Скорость</h3>
+                <p>Быстрая доставка и профессиональная сборка точно в срок</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="./free-icon-star-6189234.png" alt="">
+                </div>
+                <h3>Уникальность</h3>
+                <p>Эксклюзивные дизайны, которые вы не найдете больше нигде</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="./free-icon-logo-design-6058479.png" alt="">
+                </div>
+                <h3>Стиль</h3>
+                <p>Современные решения для любого интерьера</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="./free-icon-font-couch-11659817.png" alt="">
+                </div>
+                <h3>Удобство</h3>
+                <p>Эргономичность и комфорт в каждой детали</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="./free-icon-font-sack-dollar-7928273.png" alt="">
+                </div>
+                <h3>Доступность</h3>
+                <p>Честные цены без скрытых платежей</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="collection" class="collection">
+        <h2>Примеры наших коллекций </h2>
+        <p class="collection-subtitle">Красота, элегантность и популярность в каждой детали</p>
+        <div class="collection-grid">
+            <div class="collection-card" >
+                       <img src="./photo_2026-01-20_19-19-48.jpg " style="height: 400px; width: 400px;" alt="Спальня 1" id="img1">
+                         <div class="collection-content">
+                    <h3>Гостиная</h3>
+                    <p> уют и красота в вашем доме </p>
+                </div>
+            </div>
+            <div class="collection-card" >
+                <img src="./photo_2026-01-20_19-19-54.jpg " style="height: 400px; width: 400px;" alt="Спальня 1" id="img1">
+                <div class="collection-content">
+                    <h3>Спальня</h3>
+                    <p>Роскошные гарнитуры</p>
+                </div>
+            </div>
+            <div class="collection-card">
+                       <img src="./photo_2026-01-19_13-15-19.jpg " style="height: 400px; width: 400px; " alt="Спальня 1" id="img1">
+                <div class="collection-content">
+                    <h3>Кухня</h3>
+                    <p>Изысканные столы и стулья</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="feedback-section">
+        <div class="section-header">
+            <h2>Отзывы наших клиентов</h2>
+            <p>Что говорят о нас люди, которые уже выбрали Yasmina Mebel</p>
+        </div>
+
+        <div class="feedback-grid">
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="avatar">А</div>
+                    <div class="user-info">
+                        <h3>Алина Каримова</h3>
+                        <div class="date">15 января 2026</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="comment-text">Заказывала набор "Жасмин" для гостиной. Качество превзошло все ожидания! Мебель выглядит дорого и элегантно. Доставка была точно в срок, а сборщики работали аккуратно и быстро.</p>
+                <span class="product-tag">Набор Жасмин</span>
+            </div>
+
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="avatar">Д</div>
+                    <div class="user-info">
+                        <h3>Дмитрий Соколов</h3>
+                        <div class="date">10 января 2026</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="comment-text">Отличный сервис! Консультанты помогли подобрать идеальный вариант под интерьер. Мебель из дуба - просто шедевр. Спасибо за внимательность к деталям!</p>
+                <span class="product-tag">Мебель из дуба</span>
+            </div>
+
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="avatar">М</div>
+                    <div class="user-info">
+                        <h3>Марина Петрова</h3>
+                        <div class="date">5 января 2026</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="comment-text">Очень довольна покупкой! Стиль, качество и удобство - все на высшем уровне. Рекомендую Yasmina Mebel всем своим друзьям. Это лучшее вложение в уют дома!</p>
+                <span class="product-tag">Диван угловой</span>
+            </div>
+
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="avatar">Р</div>
+                    <div class="user-info">
+                        <h3>Рустам Ахмедов</h3>
+                        <div class="date">28 декабря 2025</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="comment-text">Заказал спальный гарнитур. Приятно удивила доступность цен при таком качестве. Мебель смотрится роскошно, материалы экологичные. Буду обращаться еще!</p>
+                <span class="product-tag">Спальня</span>
+            </div>
+
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="avatar">Е</div>
+                    <div class="user-info">
+                        <h3>Елена Васильева</h3>
+                        <div class="date">20 декабря 2025</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="comment-text">Искала уникальную мебель для своей квартиры и нашла именно здесь! Дизайн современный, но при этом уютный. Качество сборки отменное. Очень рада, что выбрала Yasmina!</p>
+                <span class="product-tag">Кухонный стол</span>
+            </div>
+
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="avatar">И</div>
+                    <div class="user-info">
+                        <h3>Игорь Смирнов</h3>
+                        <div class="date">12 декабря 2025</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="comment-text">Профессиональный подход на всех этапах! От выбора до установки все прошло гладко. Мебель служит уже несколько месяцев - никаких нареканий. Спасибо команде Yasmina Mebel!</p>
+                <span class="product-tag">Офисная мебель</span>
+            </div>
+        </div>
+
+        <!--button class="add-feedback-btn" onclick="toggleForm()">Оставить отзыв</button-->
+
+        <div class="form-container" id="feedbackForm">
+            <h3>Ваш отзыв</h3>
+            <form onsubmit="submitFeedback(event)">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="userName" required placeholder="Введите ваше имя">
+                </div>
+                
+                <div class="form-group">
+                    <label>Оценка</label>
+                    <div class="rating-input" id="ratingInput">
+                        <span data-rating="1">★</span>
+                        <span data-rating="2">★</span>
+                        <span data-rating="3">★</span>
+                        <span data-rating="4">★</span>
+                        <span data-rating="5">★</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Название товара (опционально)</label>
+                    <input type="text" id="productName" placeholder="Например: Набор Жасмин">
+                </div>
+
+                <div class="form-group">
+                    <label>Ваш отзыв</label>
+                    <textarea id="commentText" required placeholder="Расскажите о вашем опыте покупки..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="toggleForm()">Отмена</button>
+                    <button type="submit" class="submit-btn">Отправить отзыв</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Свяжитесь с нами</h2>
+        <p class="contact-subtitle">Мы всегда рады ответить на ваши вопросы и помочь с выбором</p>
+        
+        <div class="social-grid">
+            <div class="social-card">
+                <div class="social-icon"> 
+                    <img src="./telegram.png" alt="">
+                </div>
+                <h3>Telegram</h3>
+                <p>Быстрая связь и консультации по всем вопросам</p>
+                <a href="https://t.me/YasminMebelll" class="social-link" target="_blank">@YasminMebelll</a>
+            </div>
+
+            <div class="social-card">
+                <div class="social-icon">
+                    <img src="./instagram.png" alt="">
+                </div>
+                <h3>Instagram</h3>
+                <p>Наши работы, новинки и эксклюзивные предложения</p>
+                <a href="https://www.instagram.com/mebel_yasmin_jomiy?igsh=eTh2Nmczb290ODlr&utm_source=qr" class="social-link" target="_blank">@mebel_yasmin_jomiy</a>
+            </div>
+
+            <div class="social-card">
+                <div class="social-icon"> 
+                    <img src="./phone-call.png" alt="">
+                </div>
+                <h3>Телефон</h3>
+                <p>Звоните нам в любое удобное время</p>
+                <a href="tel:+998998457535" class="social-link">+998 99 845 75 35</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2016 Yasmina Mebel. Все права защищены.</p>
+        <div class="footer-social">
+            <a href="https://t.me/YasminMebelll" target="_blank">Telegram</a>
+            <a href="https://www.instagram.com/mebel_yasmin_jomiy?igsh=eTh2Nmczb290ODlr&utm_source=qr" target="_blank">Instagram</a>
+            <a href="tel:+998998457535">+998 99 845 75 35</a>
+        </div>
+    </footer>
+
+    <script>
+        let selectedRating = 5;
+
+        document.querySelectorAll('#ratingInput span').forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = this.dataset.rating;
+                updateRating(selectedRating);
+            });
+        });
+
+        function updateRating(rating) {
+            document.querySelectorAll('#ratingInput span').forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        updateRating(5);
+
+        function toggleForm() {
+            const form = document.getElementById('feedbackForm');
+            form.classList.toggle('active');
+            if (form.classList.contains('active')) {
+                form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function submitFeedback(event) {
+            event.preventDefault();
+            
+            const userName = document.getElementById('userName').value;
+            const productName = document.getElementById('productName').value;
+            const commentText = document.getElementById('commentText').value;
+            
+            const grid = document.querySelector('.feedback-grid');
+            const newCard = document.createElement('div');
+            newCard.className = 'feedback-card';
+            newCard.style.animation = 'fadeIn 0.5s ease';
+            
+            const stars = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+            const initial = userName.charAt(0).toUpperCase();
+            const today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            newCard.innerHTML = `
+                <div class="card-header">
+                    <div class="avatar">${initial}</div>
+                    <div class="user-info">
+                        <h3>${userName}</h3>
+                        <div class="date">${today}</div>
+                    </div>
+                </div>
+                <div class="stars">${stars}</div>
+                <p class="comment-text">${commentText}</p>
+                ${productName ? `<span class="product-tag">${productName}</span>` : ''}
+            `;
+            
+            grid.insertBefore(newCard, grid.firstChild);
+            
+            document.getElementById('feedbackForm').classList.remove('active');
+            document.getElementById('userName').value = '';
+            document.getElementById('productName').value = '';
+            document.getElementById('commentText').value = '';
+            updateRating(5);
+            
+            alert('Спасибо за ваш отзыв!');
+        }
+    </script>
+</body>
+</html>
